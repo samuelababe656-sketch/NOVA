@@ -4,112 +4,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA | Ethiopian Education Platform</title>
+<meta name="theme-color" content="#101014">
+<meta name="description" content="NOVA - Ethiopian Education Platform for Grades 7 to 12">
+<title>NOVA | Learn Beyond Limits</title>
 
 <style>
-:root {
-  --red:#f12d47;
-  --dark:#101014;
-  --panel:#1c1c24;
-  --muted:#aaaab5;
+:root{
+ --red:#f12d47;
+ --dark:#101014;
+ --panel:#1c1c24;
+ --border:#363640;
+ --muted:#aaaab5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:var(--dark);
-  color:white;
-  font-family:Arial,sans-serif;
-  line-height:1.6;
+ background:var(--dark);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ line-height:1.6;
 }
 header{
-  background:#17171d;
-  padding:17px 6%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #333;
-  position:sticky;
-  top:0;
-  z-index:10;
+ position:sticky;top:0;z-index:20;
+ display:flex;justify-content:space-between;
+ align-items:center;padding:16px 5%;
+ background:#17171d;border-bottom:1px solid #333;
 }
-.logo{font-size:28px;font-weight:900;color:var(--red);letter-spacing:3px}
-header small{color:#aaa}
+.logo{font-size:29px;font-weight:900;color:var(--red);letter-spacing:3px}
+header small{color:#aaa;font-size:11px}
 main{max-width:1100px;margin:auto;padding:25px 5%}
-.hero{
-  background:linear-gradient(120deg,#4b101e,#19151c);
-  padding:35px 25px;
-  border-radius:15px;
-  margin:20px 0 25px;
-}
-h1{font-size:clamp(28px,5vw,43px);line-height:1.2}
-h1 span,h2 span{color:var(--red)}
-h2{margin:25px 0 15px}
-p{color:#c1c1c9}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-  gap:14px;
-}
-.card{
-  background:var(--panel);
-  border:1px solid #363640;
-  border-radius:12px;
-  padding:19px;
-  transition:.2s;
-}
-.clickable{cursor:pointer}
-.clickable:hover{border-color:var(--red);transform:translateY(-3px)}
-.grade-number{font-size:34px;font-weight:bold;color:var(--red)}
-.card h3{margin:8px 0}
-.card p{font-size:14px}
-button,.link{
-  display:inline-block;
-  background:var(--red);
-  color:white;
-  border:0;
-  border-radius:7px;
-  padding:11px 16px;
-  margin-top:12px;
-  cursor:pointer;
-  text-decoration:none;
-  font-weight:bold;
-}
-button:hover,.link:hover{background:#bd1d34}
-.back,.secondary{background:#33333c}
-input,textarea{
-  width:100%;
-  background:#22222a;
-  color:white;
-  padding:13px;
-  border:1px solid #444;
-  border-radius:8px;
-  margin:10px 0 18px;
-}
-.resource{margin-bottom:15px}
-.resource .link{font-size:13px}
-.badge{color:#ff7b8c;font-size:12px;font-weight:bold}
 .page{display:none}
 .page.active{display:block}
+.hero{
+ padding:32px 24px;
+ margin:20px 0 25px;
+ border-radius:16px;
+ background:linear-gradient(120deg,#50101f,#19151d);
+}
+.hero h1{font-size:clamp(27px,5vw,42px);line-height:1.25}
+.hero p{margin-top:10px;color:#ddd}
+h2{font-size:23px;margin:25px 0 15px}
+h2 span,.red{color:var(--red)}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:14px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:13px;padding:18px;
+}
+.clickable{cursor:pointer;transition:.2s}
+.clickable:hover{border-color:var(--red);transform:translateY(-3px)}
+.grade-number{font-size:35px;font-weight:bold;color:var(--red)}
+.card h3{margin:8px 0}
+.card p{font-size:14px;color:#bdbdc6}
+button,.link{
+ display:inline-block;
+ padding:11px 15px;
+ border:0;border-radius:8px;
+ background:var(--red);color:white;
+ font-weight:bold;cursor:pointer;
+ text-decoration:none;margin-top:12px;
+}
+button:hover,.link:hover{background:#bd1d34}
+.back,.secondary{background:#35353e}
+input,textarea{
+ width:100%;padding:13px;margin:12px 0;
+ border-radius:8px;border:1px solid #444;
+ background:#22222a;color:white;font-size:15px;
+}
+input:focus,textarea:focus{outline:1px solid var(--red)}
+.resource{margin-bottom:15px}
+.badge{font-size:12px;color:#ff8494;font-weight:bold}
+.notice{color:#ff8494;margin-top:12px}
 footer{
-  background:#09090c;
-  text-align:center;
-  padding:30px;
-  color:#aaa;
-  margin-top:35px;
+ margin-top:35px;background:#09090c;
+ text-align:center;padding:30px;color:#aaa;
 }
-footer strong{color:var(--red);font-size:24px}
-.quiz-answer{
-  display:block;
-  width:100%;
-  text-align:left;
-  background:#292932;
-  margin:9px 0;
+footer strong{font-size:25px;color:var(--red)}
+button:focus-visible,a:focus-visible{
+ outline:2px solid white;outline-offset:3px;
 }
-.quiz-answer:disabled{opacity:.7}
-.notice{margin-top:12px;color:#ff8796}
-@media(max-width:500px){
-  header small{font-size:10px}
-  main{padding:20px 4%}
-  .hero{padding:25px 18px}
+@media(max-width:480px){
+ main{padding:18px 4%}
+ .hero{padding:24px 18px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -117,18 +97,18 @@ footer strong{color:var(--red);font-size:24px}
 <body>
 
 <header>
-  <div class="logo">NOVA.</div>
-  <small>LEARN BEYOND LIMITS</small>
+ <div class="logo">NOVA.</div>
+ <small>LEARN BEYOND LIMITS</small>
 </header>
 
 <main>
 
-<!-- LANGUAGE SELECTION -->
+<!-- LANGUAGE PAGE -->
 <section id="languagePage" class="page active">
 
  <div class="hero">
   <span class="badge">ETHIOPIAN EDUCATION PLATFORM</span>
-  <h1>Welcome to <span>NOVA</span></h1>
+  <h1>Welcome to <span class="red">NOVA</span></h1>
   <p>Your education, your future. Choose your preferred language to begin learning.</p>
  </div>
 
@@ -146,62 +126,56 @@ footer strong{color:var(--red);font-size:24px}
    <div class="grade-number">🇪🇹</div>
    <h3>አማርኛ</h3>
    <p>በአማርኛ ይማሩ</p>
-   <button>Select →</button>
+   <button>ይምረጡ →</button>
   </div>
 
   <div class="card clickable" onclick="chooseLanguage('Afaan Oromo')">
    <div class="grade-number">🌍</div>
    <h3>Afaan Oromo</h3>
    <p>Afaan Oromootiin baradhu</p>
-   <button>Select →</button>
+   <button>Filadhu →</button>
   </div>
  </div>
 </section>
 
-<!-- GRADE SELECTION -->
+<!-- GRADE PAGE -->
 <section id="gradePage" class="page">
 
- <button class="back" onclick="showPage('languagePage')">← Back</button>
+ <button class="back" onclick="showPage('languagePage')">← <span data-t="back">Back</span></button>
 
  <div class="hero">
-  <h1>Choose Your <span>Grade</span></h1>
+  <h1 data-t="chooseGrade">Choose Your Grade</h1>
   <p id="languageInfo"></p>
  </div>
 
- <h2>02. Select Your <span>Grade</span></h2>
+ <h2>02. <span data-t="selectGrade">Select Your Grade</span></h2>
  <div class="grid" id="gradeGrid"></div>
-
 </section>
 
-<!-- STUDENT DASHBOARD -->
+<!-- DASHBOARD -->
 <section id="dashboard" class="page">
 
- <button class="back" onclick="showPage('gradePage')">← Change Grade</button>
+ <button class="back" onclick="showPage('gradePage')">← <span data-t="back">Back</span></button>
 
  <div class="hero">
-  <span class="badge">YOUR CLASSROOM</span>
-  <h1 id="studentWelcome">Welcome Student!</h1>
+  <span class="badge">NOVA STUDENT CENTER</span>
+  <h1 id="studentWelcome">Welcome Student</h1>
   <p id="studentInfo"></p>
-  <button class="secondary" onclick="showPage('languagePage')">Change Language</button>
+  <button class="secondary" onclick="showPage('languagePage')" data-t="changeLanguage">Change Language</button>
  </div>
 
- <h2>03. Your <span>Subjects</span></h2>
-
- <input id="subjectSearch"
- placeholder="Search for a subject..."
- oninput="renderSubjects()">
+ <h2>03. <span data-t="subjects">Your Subjects</span></h2>
+ <input id="subjectSearch" data-placeholder="search" placeholder="Search subjects..." oninput="renderSubjects()">
 
  <div class="grid" id="subjectGrid"></div>
 
- <h2>04. Your <span>Study Progress</span></h2>
-
+ <h2>04. <span data-t="progress">Your Learning Progress</span></h2>
  <div class="card">
-  <h3>📚 Learning Dashboard</h3>
-  <p id="progressInfo">You have started your learning journey!</p>
-  <div style="background:#333;height:10px;border-radius:10px;margin-top:15px">
-   <div id="progressBar" style="height:10px;width:0%;background:#f12d47;border-radius:10px"></div>
+  <p id="progressInfo"></p>
+  <div style="background:#383840;height:10px;border-radius:10px;margin:15px 0">
+   <div id="progressBar" style="background:#f12d47;height:10px;width:0%;border-radius:10px"></div>
   </div>
-  <p id="progressPercent">0% completed</p>
+  <p id="progressPercent"></p>
  </div>
 
 </section>
@@ -209,58 +183,57 @@ footer strong{color:var(--red);font-size:24px}
 <!-- SUBJECT PAGE -->
 <section id="subjectPage" class="page">
 
- <button class="back" onclick="showPage('dashboard')">← Back to Subjects</button>
+ <button class="back" onclick="showPage('dashboard')">← <span data-t="backSubjects">Back to Subjects</span></button>
 
  <div class="hero">
-  <span class="badge">NOVA SUBJECT CENTER</span>
-  <h1 id="subjectTitle">Subject</h1>
+  <span class="badge">NOVA LEARNING CENTER</span>
+  <h1 id="subjectTitle"></h1>
   <p id="subjectInfo"></p>
  </div>
 
  <div class="card resource">
-  <h2>📕 Textbooks and PDF Notes</h2>
-  <p>Find textbooks and study materials for your selected grade and language.</p>
-  <a id="pdfLink" class="link" target="_blank" rel="noopener">Find PDF Textbooks ↗</a>
-  <p style="font-size:12px;margin-top:10px">Check the grade, language and edition before downloading.</p>
+  <h2 data-t="textbooks">📕 Textbooks and PDF Notes</h2>
+  <p data-t="pdfDescription">Find textbooks and study materials.</p>
+  <a id="pdfLink" class="link" target="_blank" rel="noopener" data-t="findPDF">Find PDF Textbooks ↗</a>
+  <p class="notice" data-t="pdfNotice">Check the source and edition before downloading.</p>
  </div>
 
  <div class="card resource">
-  <h2>▶ Video Lessons</h2>
-  <p>Explore recorded lessons and educational courses on YouTube.</p>
-  <a id="videoLink" class="link" target="_blank" rel="noopener">Watch Lessons ↗</a>
+  <h2 data-t="videos">▶ Video Lessons</h2>
+  <p data-t="videoDescription">Watch educational video lessons.</p>
+  <a id="videoLink" class="link" target="_blank" rel="noopener" data-t="watchVideos">Watch Lessons ↗</a>
  </div>
 
  <div class="card resource">
-  <h2>🔴 Live Classes</h2>
-  <p>Find educational livestreams for your subject.</p>
-  <a id="liveLink" class="link" target="_blank" rel="noopener">Find Live Classes ↗</a>
-  <p style="font-size:12px;margin-top:10px">Check that a video is actually live before joining.</p>
+  <h2 data-t="live">🔴 Live Classes</h2>
+  <p data-t="liveDescription">Find educational live classes on YouTube.</p>
+  <a id="liveLink" class="link" target="_blank" rel="noopener" data-t="findLive">Find Live Classes ↗</a>
  </div>
 
  <div class="card resource">
-  <h2>📝 Study Notes</h2>
-  <p>Write and save your personal revision notes on this device.</p>
-  <textarea id="studentNotes" rows="5" placeholder="Write your notes here..."></textarea>
-  <button onclick="saveNotes()">Save Notes</button>
+  <h2 data-t="notes">📝 Study Notes</h2>
+  <p data-t="notesDescription">Write and save your personal notes.</p>
+  <textarea id="studentNotes" rows="5" data-placeholder="writeNotes" placeholder="Write your notes..."></textarea>
+  <button onclick="saveNotes()" data-t="saveNotes">Save Notes</button>
   <p id="noteMessage" class="notice"></p>
  </div>
 
  <div class="card resource">
-  <h2>🧠 Practice Quiz</h2>
-  <p>Test your general knowledge with NOVA's practice quiz.</p>
-  <button onclick="startQuiz()">Start Quiz →</button>
+  <h2 data-t="quiz">🧠 Practice Quiz</h2>
+  <p data-t="quizDescription">Test your knowledge.</p>
+  <button onclick="startQuiz()" data-t="startQuiz">Start Quiz →</button>
  </div>
 
 </section>
 
-<!-- QUIZ PAGE -->
+<!-- QUIZ -->
 <section id="quizPage" class="page">
 
- <button class="back" onclick="showPage('subjectPage')">← Back</button>
+ <button class="back" onclick="showPage('subjectPage')">← <span data-t="back">Back</span></button>
 
  <div class="hero">
-  <h1>NOVA <span>Quiz Center</span></h1>
-  <p>Test your knowledge and improve your learning.</p>
+  <h1>NOVA <span class="red" data-t="quizCenter">Quiz Center</span></h1>
+  <p data-t="quizDescription">Test your knowledge.</p>
  </div>
 
  <div class="card">
@@ -268,422 +241,538 @@ footer strong{color:var(--red);font-size:24px}
   <h3 id="questionText"></h3>
   <div id="answerArea"></div>
   <p id="quizNotice" class="notice"></p>
-  <button id="nextButton" onclick="nextQuestion()" hidden>Next Question →</button>
-  <button id="restartButton" onclick="startQuiz()" hidden>Try Again</button>
+  <button id="nextButton" onclick="nextQuestion()" hidden></button>
+  <button id="restartButton" onclick="startQuiz()" hidden data-t="tryAgain">Try Again</button>
  </div>
-
-</section>
-
-<!-- OFFICIAL RESOURCES -->
-<section class="card" style="margin-top:25px">
- <h2>🌍 Educational <span>Resources</span></h2>
- <p>Explore additional Ethiopian education resources.</p>
-
- <a class="link" href="https://www.oeb.gov.et/" target="_blank" rel="noopener">
-  Oromia Education Bureau ↗
- </a>
-
- <a class="link" href="https://learn-english.moe.gov.et/" target="_blank" rel="noopener">
-  Ministry of Education English Portal ↗
- </a>
 </section>
 
 </main>
 
 <footer>
  <strong>NOVA.</strong>
- <p>Learn Beyond Limits.</p>
- <p>Ethiopian Education Platform</p>
+ <p data-t="tagline">Learn Beyond Limits.</p>
+ <p data-t="platform">Ethiopian Education Platform</p>
  <p>© 2026 NOVA Education</p>
 </footer>
 
 <script>
 
-// ===============================
-// NOVA STUDENT INFORMATION
-// ===============================
+// =================================
+// TRANSLATIONS
+// =================================
 
-let language = localStorage.getItem("novaLanguage") || "";
-let grade = localStorage.getItem("novaGrade") || "";
-let currentSubject = "";
+const translations = {
 
-const subjects = [
- "Mathematics",
- "English",
- "Amharic",
- "Afaan Oromo",
- "Physics",
- "Chemistry",
- "Biology",
- "General Science",
- "History",
- "Geography",
- "Civics",
- "Information Technology",
- "Economics",
- "Agriculture",
- "Health and Physical Education"
-];
+English:{
+ back:"Back",
+ chooseGrade:"Choose Your Grade",
+ selectGrade:"Select Your Grade",
+ changeLanguage:"Change Language",
+ subjects:"Your Subjects",
+ progress:"Your Learning Progress",
+ search:"Search subjects...",
+ backSubjects:"Back to Subjects",
+ textbooks:"📕 Textbooks and PDF Notes",
+ pdfDescription:"Find textbooks and study materials.",
+ pdfNotice:"Check the source and edition before downloading.",
+ findPDF:"Find PDF Textbooks ↗",
+ videos:"▶ Video Lessons",
+ videoDescription:"Watch educational video lessons.",
+ watchVideos:"Watch Lessons ↗",
+ live:"🔴 Live Classes",
+ liveDescription:"Find educational live classes on YouTube.",
+ findLive:"Find Live Classes ↗",
+ notes:"📝 Study Notes",
+ notesDescription:"Write and save your personal notes.",
+ writeNotes:"Write your notes...",
+ saveNotes:"Save Notes",
+ quiz:"🧠 Practice Quiz",
+ quizDescription:"Test your knowledge.",
+ startQuiz:"Start Quiz →",
+ quizCenter:"Quiz Center",
+ tryAgain:"Try Again",
+ tagline:"Learn Beyond Limits.",
+ platform:"Ethiopian Education Platform",
+ welcome:"Welcome to NOVA",
+ welcomeDescription:"Your education, your future. Choose your preferred language.",
+ chooseLanguage:"Choose Your Language",
+ choose:"Select",
+ grade:"Grade",
+ select:"Select Grade",
+ subjectOpen:"Open Subject →",
+ languageSelected:"Selected language",
+ chooseYourGrade:"Choose your grade.",
+ welcomeStudent:"Welcome Student",
+ gradeInfo:"Grade",
+ languageLabel:"Language",
+ saved:"Your notes have been saved!",
+ progressInfo:"subjects opened",
+ completed:"completed",
+ question:"Question",
+ of:"of",
+ correct:"Correct! Excellent work!",
+ incorrect:"The correct answer is",
+ result:"You scored",
+ outOf:"out of",
+ next:"Next Question →",
+ seeResult:"See My Result",
+ finished:"Quiz completed!",
+ pdfSearch:"Find educational PDFs",
+ noResults:"No subjects found."
+},
 
-const icons = {
- "Mathematics":"📐",
- "English":"📘",
- "Amharic":"📖",
- "Afaan Oromo":"🌍",
- "Physics":"⚛️",
- "Chemistry":"🧪",
- "Biology":"🧬",
- "General Science":"🔬",
- "History":"🏛️",
- "Geography":"🌎",
- "Civics":"⚖️",
- "Information Technology":"💻",
- "Economics":"📊",
- "Agriculture":"🌱",
- "Health and Physical Education":"🏃"
+Amharic:{
+ back:"ተመለስ",
+ chooseGrade:"ክፍልዎን ይምረጡ",
+ selectGrade:"ክፍልዎን ይምረጡ",
+ changeLanguage:"ቋንቋ ይቀይሩ",
+ subjects:"የትምህርት ዓይነቶች",
+ progress:"የትምህርት እድገትዎ",
+ search:"ትምህርት ይፈልጉ...",
+ backSubjects:"ወደ ትምህርቶች ተመለስ",
+ textbooks:"📕 መጽሐፍት እና PDF ማስታወሻዎች",
+ pdfDescription:"መጽሐፍትና የትምህርት ማስታወሻዎችን ያግኙ።",
+ pdfNotice:"ከማውረድዎ በፊት ምንጩን ያረጋግጡ።",
+ findPDF:"PDF መጽሐፍትን ይፈልጉ ↗",
+ videos:"▶ የቪዲዮ ትምህርቶች",
+ videoDescription:"የትምህርት ቪዲዮዎችን ይመልከቱ።",
+ watchVideos:"ትምህርቶችን ይመልከቱ ↗",
+ live:"🔴 የቀጥታ ትምህርቶች",
+ liveDescription:"በYouTube ላይ የቀጥታ ትምህርቶችን ያግኙ።",
+ findLive:"የቀጥታ ትምህርቶችን ይፈልጉ ↗",
+ notes:"📝 የጥናት ማስታወሻዎች",
+ notesDescription:"የግል ማስታወሻዎችዎን ይጻፉና ያስቀምጡ።",
+ writeNotes:"ማስታወሻዎን እዚህ ይጻፉ...",
+ saveNotes:"ማስታወሻ አስቀምጥ",
+ quiz:"🧠 የልምምድ ፈተና",
+ quizDescription:"እውቀትዎን ይፈትኑ።",
+ startQuiz:"ፈተና ጀምር →",
+ quizCenter:"የፈተና ማዕከል",
+ tryAgain:"እንደገና ይሞክሩ",
+ tagline:"ከገደብ በላይ ይማሩ።",
+ platform:"የኢትዮጵያ የትምህርት መድረክ",
+ welcome:"እንኳን ወደ NOVA በደህና መጡ",
+ welcomeDescription:"ትምህርትዎ የወደፊት ህይወትዎ ነው። ቋንቋዎን ይምረጡ።",
+ chooseLanguage:"ቋንቋዎን ይምረጡ",
+ choose:"ይምረጡ",
+ grade:"ክፍል",
+ select:"ክፍል ይምረጡ",
+ subjectOpen:"ትምህርት ክፈት →",
+ languageSelected:"የመረጡት ቋንቋ",
+ chooseYourGrade:"ክፍልዎን ይምረጡ።",
+ welcomeStudent:"እንኳን ደህና መጡ",
+ gradeInfo:"ክፍል",
+ languageLabel:"ቋንቋ",
+ saved:"ማስታወሻዎ ተቀምጧል!",
+ progressInfo:"ትምህርቶች ተከፍተዋል",
+ completed:"ተጠናቋል",
+ question:"ጥያቄ",
+ of:"ከ",
+ correct:"ትክክል! በጣም ጥሩ!",
+ incorrect:"ትክክለኛው መልስ",
+ result:"ውጤትዎ",
+ outOf:"ከ",
+ next:"ቀጣይ ጥያቄ →",
+ seeResult:"ውጤት ይመልከቱ",
+ finished:"ፈተናው ተጠናቋል!",
+ pdfSearch:"የትምህርት PDF ይፈልጉ",
+ noResults:"ምንም ትምህርት አልተገኘም።"
+},
+
+"Afaan Oromo":{
+ back:"Deebi'i",
+ chooseGrade:"Kutaa Kee Filadhu",
+ selectGrade:"Kutaa Kee Filadhu",
+ changeLanguage:"Afaan Jijjiiri",
+ subjects:"Barnoota Kee",
+ progress:"Guddina Barnootaa",
+ search:"Barnoota barbaadi...",
+ backSubjects:"Gara barnootaatti deebi'i",
+ textbooks:"📕 Kitaabota fi Yaadannoo PDF",
+ pdfDescription:"Kitaabota fi meeshaalee barnootaa barbaadi.",
+ pdfNotice:"Osoo hin buusin madda mirkaneessi.",
+ findPDF:"Kitaabota PDF barbaadi ↗",
+ videos:"▶ Barnoota Viidiyoo",
+ videoDescription:"Viidiyoo barnootaa ilaali.",
+ watchVideos:"Barnoota Ilaali ↗",
+ live:"🔴 Barnoota Kallattiin",
+ liveDescription:"Barnoota kallattiin YouTube irratti barbaadi.",
+ findLive:"Barnoota Kallattiin Barbaadi ↗",
+ notes:"📝 Yaadannoo Barnootaa",
+ notesDescription:"Yaadannoo kee barreessi fi kuusi.",
+ writeNotes:"Yaadannoo kee barreessi...",
+ saveNotes:"Yaadannoo Kuusi",
+ quiz:"🧠 Qormaata Shaakalaa",
+ quizDescription:"Beekumsa kee qori.",
+ startQuiz:"Qormaata Jalqabi →",
+ quizCenter:"Iddoo Qormaataa",
+ tryAgain:"Irra Deebi'i",
+ tagline:"Daangaa Darbiitii Baradhu.",
+ platform:"Waltajjii Barnootaa Itoophiyaa",
+ welcome:"Baga gara NOVA nagaan dhuftan",
+ welcomeDescription:"Barnoonni kee egeree kee ti. Afaan kee filadhu.",
+ chooseLanguage:"Afaan Kee Filadhu",
+ choose:"Filadhu",
+ grade:"Kutaa",
+ select:"Kutaa Filadhu",
+ subjectOpen:"Barnoota Bani →",
+ languageSelected:"Afaan filatte",
+ chooseYourGrade:"Kutaa kee filadhu.",
+ welcomeStudent:"Baga Nagaan Dhuftan",
+ gradeInfo:"Kutaa",
+ languageLabel:"Afaan",
+ saved:"Yaadannoon kee kuufameera!",
+ progressInfo:"barnoota baname",
+ completed:"xumurame",
+ question:"Gaaffii",
+ of:"kan",
+ correct:"Sirrii! Baay'ee gaarii!",
+ incorrect:"Deebiin sirrii",
+ result:"Bu'aan kee",
+ outOf:"keessaa",
+ next:"Gaaffii Itti Aanu →",
+ seeResult:"Bu'aa Ilaali",
+ finished:"Qormaanni xumurameera!",
+ pdfSearch:"PDF Barnootaa Barbaadi",
+ noResults:"Barnoonni hin argamne."
+}
+
 };
 
-// ===============================
+// =================================
+// SUBJECTS
+// =================================
+
+const subjects=[
+ {en:"Mathematics",am:"ሒሳብ",or:"Herrega",icon:"📐"},
+ {en:"English",am:"እንግሊዝኛ",or:"Ingiliffa",icon:"📘"},
+ {en:"Amharic",am:"አማርኛ",or:"Afaan Amaaraa",icon:"📖"},
+ {en:"Afaan Oromo",am:"ኦሮምኛ",or:"Afaan Oromoo",icon:"🌍"},
+ {en:"Physics",am:"ፊዚክስ",or:"Fiiziksii",icon:"⚛️"},
+ {en:"Chemistry",am:"ኬሚስትሪ",or:"Keemistirii",icon:"🧪"},
+ {en:"Biology",am:"ባዮሎጂ",or:"Baayoloojii",icon:"🧬"},
+ {en:"General Science",am:"አጠቃላይ ሳይንስ",or:"Saayinsii Waliigalaa",icon:"🔬"},
+ {en:"History",am:"ታሪክ",or:"Seenaa",icon:"🏛️"},
+ {en:"Geography",am:"ጂኦግራፊ",or:"Ji'oograafii",icon:"🌎"},
+ {en:"Civics",am:"ሲቪክስ",or:"Siivikii",icon:"⚖️"},
+ {en:"Information Technology",am:"ኢንፎርሜሽን ቴክኖሎጂ",or:"Teeknooloojii Odeeffannoo",icon:"💻"},
+ {en:"Economics",am:"ኢኮኖሚክስ",or:"Ikonomiksii",icon:"📊"},
+ {en:"Agriculture",am:"ግብርና",or:"Qonna",icon:"🌱"},
+ {en:"Health and Physical Education",am:"ጤና እና ስፖርት",or:"Fayyaa fi Barnoota Qaamaa",icon:"🏃"}
+];
+
+// =================================
+// APP STATE
+// =================================
+
+let language="";
+let grade="";
+let currentSubject=null;
+let questionIndex=0;
+let score=0;
+let answered=false;
+
+// =================================
 // PAGE NAVIGATION
-// ===============================
+// =================================
 
-function showPage(pageId) {
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.remove("active");
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
  });
-
- document.getElementById(pageId).classList.add("active");
+ document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
 }
 
-// ===============================
+function T(key){
+ return (translations[language] || translations.English)[key]
+ || translations.English[key] || key;
+}
+
+// =================================
+// APPLY LANGUAGE
+// =================================
+
+function applyLanguage(){
+
+ const t=translations[language];
+
+ document.querySelectorAll("[data-t]").forEach(el=>{
+  const key=el.dataset.t;
+  if(t[key])el.textContent=t[key];
+ });
+
+ document.querySelectorAll("[data-placeholder]").forEach(el=>{
+  const key=el.dataset.placeholder;
+  if(t[key])el.placeholder=t[key];
+ });
+
+ document.querySelector("#languagePage .hero h1").textContent=t.welcome;
+ document.querySelector("#languagePage .hero p").textContent=t.welcomeDescription;
+ document.querySelector("#languagePage h2").textContent="01. "+t.chooseLanguage;
+}
+
+// =================================
 // LANGUAGE SELECTION
-// ===============================
+// =================================
 
+function chooseLanguage(selected){
 
-function chooseLanguage(selected) {
-  language = selected;
-  localStorage.setItem("novaLanguage", language);
+ language=selected;
+ localStorage.setItem("novaLanguage",language);
 
-  applyLanguage();
+ applyLanguage();
+ createGrades();
 
-  document.getElementById("languageInfo").textContent =
-    language === "Amharic"
-      ? "የመረጡት ቋንቋ፡ አማርኛ። አሁን ክፍልዎን ይምረጡ።"
-      : language === "Afaan Oromo"
-      ? "Afaan filatte: Afaan Oromo. Amma kutaa kee filadhu."
-      : "Selected language: English. Now choose your grade.";
+ document.getElementById("languageInfo").textContent=
+ T("languageSelected")+": "+language+". "+T("chooseYourGrade");
 
-  const grid = document.getElementById("gradeGrid");
-  grid.innerHTML = "";
-
-  for (let i = 7; i <= 12; i++) {
-    const card = document.createElement("div");
-    card.className = "card clickable";
-
-    const gradeName =
-      language === "Amharic" ? "ክፍል" :
-      language === "Afaan Oromo" ? "Kutaa" : "Grade";
-
-    const selectText =
-      language === "Amharic" ? "ይምረጡ" :
-      language === "Afaan Oromo" ? "Filadhu" : "Select Grade";
-
-    card.innerHTML = `
-      <div class="grade-number">${i}</div>
-      <h3>${gradeName} ${i}</h3>
-      <p>${language === "Amharic" ?
-        "ትምህርቶችን እና ትምህርት ቪዲዮዎችን ያግኙ" :
-        language === "Afaan Oromo" ?
-        "Barnoota fi viidiyoo barnootaa argadhu" :
-        "Explore your subjects and lessons."}</p>
-      <button>${selectText} →</button>
-    `;
-
-    card.querySelector("button").onclick = () => chooseGrade(i);
-    grid.appendChild(card);
-  }
-
-  showPage("gradePage");
+ showPage("gradePage");
 }
 
-function applyLanguage() {
-  const amharic = {
-    welcome: "እንኳን ወደ NOVA በደህና መጡ",
-    description: "የኢትዮጵያ የትምህርት መድረክ። የሚፈልጉትን ቋንቋ ይምረጡ።",
-    language: "ቋንቋዎን ይምረጡ",
-    grade: "ክፍልዎን ይምረጡ",
-    subjects: "ትምህርቶችዎ",
-    search: "ትምህርት ይፈልጉ...",
-    textbooks: "📕 መጻሕፍት እና PDF ማስታወሻዎች",
-    videos: "▶ የቪዲዮ ትምህርቶች",
-    live: "🔴 የቀጥታ ትምህርቶች",
-    notes: "📝 የጥናት ማስታወሻዎች",
-    quiz: "🧠 የልምምድ ፈተና"
-  };
+// =================================
+// CREATE GRADES
+// =================================
 
-  const oromo = {
-    welcome: "Baga gara NOVA nagaan dhuftan",
-    description: "Waltajjii barnootaa Itoophiyaa. Afaan kee filadhu.",
-    language: "Afaan kee filadhu",
-    grade: "Kutaa kee filadhu",
-    subjects: "Barnoota kee",
-    search: "Barnoota barbaadi...",
-    textbooks: "📕 Kitaabota fi Yaadannoo PDF",
-    videos: "▶ Barnoota Viidiyoo",
-    live: "🔴 Barnoota Kallattiin",
-    notes: "📝 Yaadannoo Barnootaa",
-    quiz: "🧠 Qormaata Shaakalaa"
-  };
+function createGrades(){
 
-  const english = {
-    welcome: "Welcome to NOVA",
-    description: "Your education, your future. Choose your preferred language.",
-    language: "Choose Your Language",
-    grade: "Choose Your Grade",
-    subjects: "Your Subjects",
-    search: "Search for a subject...",
-    textbooks: "📕 Textbooks and PDF Notes",
-    videos: "▶ Video Lessons",
-    live: "🔴 Live Classes",
-    notes: "📝 Study Notes",
-    quiz: "🧠 Practice Quiz"
-  };
+ const grid=document.getElementById("gradeGrid");
+ grid.innerHTML="";
 
-  const t = language === "Amharic" ? amharic :
-            language === "Afaan Oromo" ? oromo : english;
+ for(let i=7;i<=12;i++){
 
-  document.querySelector("#languagePage .hero h1").textContent = t.welcome;
-  document.querySelector("#languagePage .hero p").textContent = t.description;
-  document.querySelector("#languagePage h2").textContent = t.language;
+  const card=document.createElement("div");
+  card.className="card clickable";
 
-  document.querySelector("#gradePage .hero h1").textContent = t.grade;
-  document.querySelector("#gradePage h2").textContent = t.grade;
+  const number=document.createElement("div");
+  number.className="grade-number";
+  number.textContent=i;
 
-  document.querySelector("#dashboard h2").innerHTML = t.subjects;
-  document.getElementById("subjectSearch").placeholder = t.search;
+  const title=document.createElement("h3");
+  title.textContent=T("grade")+" "+i;
 
-  const resourceTitles = document.querySelectorAll(
-    "#subjectPage .resource h2"
-  );
+  const description=document.createElement("p");
+  description.textContent=language==="Amharic"
+   ?"የትምህርት ክፍሎችዎን ይመልከቱ"
+   :language==="Afaan Oromo"
+   ?"Barnoota kee ilaali"
+   :"Explore your subjects and lessons.";
 
-  [t.textbooks, t.videos, t.live, t.notes, t.quiz].forEach((text, i) => {
-    if (resourceTitles[i]) resourceTitles[i].textContent = text;
-  });
+  const button=document.createElement("button");
+  button.textContent=T("select")+" →";
+  button.onclick=()=>chooseGrade(i);
+
+  card.append(number,title,description,button);
+  grid.appendChild(card);
+ }
 }
 
-========================
-// GRADE SELECTION
-// ===============================
+// =================================
+// SELECT GRADE
+// =================================
 
-function chooseGrade(selectedGrade) {
+function chooseGrade(selected){
 
- grade = String(selectedGrade);
-
+ grade=String(selected);
  localStorage.setItem("novaGrade",grade);
 
- document.getElementById("studentWelcome").textContent =
- "Welcome to Grade "+grade;
+ document.getElementById("studentWelcome").textContent=
+ T("welcomeStudent")+" - "+T("grade")+" "+grade;
 
- document.getElementById("studentInfo").textContent =
- "Language: "+language+" | Grade: "+grade;
+ document.getElementById("studentInfo").textContent=
+ T("languageLabel")+": "+language+" | "+T("grade")+": "+grade;
 
- document.getElementById("subjectSearch").value = "";
+ document.getElementById("subjectSearch").value="";
 
+ applyLanguage();
  renderSubjects();
  updateProgress();
 
  showPage("dashboard");
 }
 
-// ===============================
-// SUBJECTS
-// ===============================
+// =================================
+// SUBJECT LIST
+// =================================
 
-function renderSubjects() {
+function subjectName(subject){
 
- const grid = document.getElementById("subjectGrid");
- const search = document.getElementById("subjectSearch")
- .value.toLowerCase();
+ if(language==="Amharic")return subject.am;
+ if(language==="Afaan Oromo")return subject.or;
+ return subject.en;
+}
 
- grid.innerHTML = "";
+function renderSubjects(){
 
- subjects.filter(subject=>
-  subject.toLowerCase().includes(search)
- ).forEach(subject=>{
+ const grid=document.getElementById("subjectGrid");
+ const search=document.getElementById("subjectSearch").value.toLowerCase();
 
-  const card = document.createElement("div");
-  card.className = "card clickable";
+ grid.innerHTML="";
 
-  const icon = document.createElement("div");
-  icon.className = "grade-number";
-  icon.textContent = icons[subject];
+ const filtered=subjects.filter(s=>
+  s.en.toLowerCase().includes(search) ||
+  s.am.includes(search) ||
+  s.or.toLowerCase().includes(search)
+ );
 
-  const title = document.createElement("h3");
-  title.textContent = subject;
+ if(filtered.length===0){
+  grid.textContent=T("noResults");
+  return;
+ }
 
-  const description = document.createElement("p");
-  description.textContent = "Grade "+grade+" • "+language;
+ filtered.forEach(subject=>{
 
-  const button = document.createElement("button");
-  button.textContent = "Open Subject →";
-  button.onclick = ()=>openSubject(subject);
+  const card=document.createElement("div");
+  card.className="card clickable";
+
+  const icon=document.createElement("div");
+  icon.className="grade-number";
+  icon.textContent=subject.icon;
+
+  const title=document.createElement("h3");
+  title.textContent=subjectName(subject);
+
+  const description=document.createElement("p");
+  description.textContent=T("grade")+" "+grade;
+
+  const button=document.createElement("button");
+  button.textContent=T("subjectOpen");
+  button.onclick=()=>openSubject(subject);
 
   card.append(icon,title,description,button);
   grid.appendChild(card);
  });
 }
 
-// ===============================
-// SUBJECT RESOURCES
-// ===============================
+// =================================
+// OPEN SUBJECT
+// =================================
 
-function openSubject(subject) {
+function openSubject(subject){
 
- currentSubject = subject;
+ currentSubject=subject;
 
- document.getElementById("subjectTitle").textContent = subject;
+ document.getElementById("subjectTitle").textContent=subjectName(subject);
 
- document.getElementById("subjectInfo").textContent =
- "Grade "+grade+" | Learning language: "+language;
+ document.getElementById("subjectInfo").textContent=
+ T("grade")+" "+grade+" | "+language;
 
- const pdfSearch = encodeURIComponent(
-  "Ethiopia Grade "+grade+" "+subject+
-  " textbook PDF "+language
+ const pdfQuery=encodeURIComponent(
+  "Ethiopia Grade "+grade+" "+subject.en+" textbook PDF "+language
  );
 
- const videoSearch = encodeURIComponent(
-  "Ethiopian Grade "+grade+" "+subject+
-  " full lesson "+language
+ const videoQuery=encodeURIComponent(
+  "Ethiopian Grade "+grade+" "+subject.en+" full lesson "+language
  );
 
- const liveSearch = encodeURIComponent(
-  "Grade "+grade+" "+subject+
-  " live teaching "+language
+ const liveQuery=encodeURIComponent(
+  "Grade "+grade+" "+subject.en+" live teaching "+language
  );
 
- document.getElementById("pdfLink").href =
- "https://www.google.com/search?q="+pdfSearch;
+ document.getElementById("pdfLink").href=
+  "https://www.google.com/search?q="+pdfQuery;
 
- document.getElementById("videoLink").href =
- "https://www.youtube.com/results?search_query="+videoSearch;
+ document.getElementById("videoLink").href=
+  "https://www.youtube.com/results?search_query="+videoQuery;
 
- document.getElementById("liveLink").href =
- "https://www.youtube.com/results?search_query="+liveSearch+"&sp=EgJAAQ%253D%253D";
+ document.getElementById("liveLink").href=
+  "https://www.youtube.com/results?search_query="+liveQuery+"&sp=EgJAAQ%253D%253D";
 
- document.getElementById("studentNotes").value =
- localStorage.getItem("novaNotes_"+grade+"_"+subject) || "";
+ document.getElementById("studentNotes").value=
+  localStorage.getItem("novaNotes_"+grade+"_"+subject.en) || "";
 
- document.getElementById("noteMessage").textContent = "";
+ document.getElementById("noteMessage").textContent="";
 
+ updateProgress();
  showPage("subjectPage");
 }
 
-// ===============================
-// PERSONAL STUDY NOTES
-// ===============================
+// =================================
+// NOTES
+// =================================
 
-function saveNotes() {
+function saveNotes(){
 
- const notes = document.getElementById("studentNotes").value;
+ if(!currentSubject)return;
 
  localStorage.setItem(
-  "novaNotes_"+grade+"_"+currentSubject,
-  notes
+  "novaNotes_"+grade+"_"+currentSubject.en,
+  document.getElementById("studentNotes").value
  );
 
- document.getElementById("noteMessage").textContent =
- "Your notes have been saved on this device!";
+ document.getElementById("noteMessage").textContent=T("saved");
 }
 
-// ===============================
-// PROGRESS TRACKING
-// ===============================
+// =================================
+// PROGRESS
+// =================================
 
-function updateProgress() {
+function updateProgress(){
 
- const key = "novaVisited_"+grade;
- let visited = JSON.parse(localStorage.getItem(key) || "[]");
+ const key="novaVisited_"+grade;
+ let visited=JSON.parse(localStorage.getItem(key)||"[]");
 
- const percent = Math.round(
-  visited.length/subjects.length*100
- );
+ const percent=Math.round(visited.length/subjects.length*100);
 
- document.getElementById("progressInfo").textContent =
- visited.length+" subjects opened out of "+subjects.length;
+ document.getElementById("progressInfo").textContent=
+ visited.length+" "+T("progressInfo")+" / "+subjects.length;
 
- document.getElementById("progressBar").style.width =
- percent+"%";
-
- document.getElementById("progressPercent").textContent =
- percent+"% subject exploration";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressPercent").textContent=
+ percent+"% "+T("completed");
 }
 
-// Record subject visits
-function recordSubject(subject) {
+function recordVisit(){
 
- const key = "novaVisited_"+grade;
- let visited = JSON.parse(localStorage.getItem(key) || "[]");
+ const key="novaVisited_"+grade;
+ let visited=JSON.parse(localStorage.getItem(key)||"[]");
 
- if(!visited.includes(subject)){
-  visited.push(subject);
+ if(!visited.includes(currentSubject.en)){
+  visited.push(currentSubject.en);
   localStorage.setItem(key,JSON.stringify(visited));
  }
-
- updateProgress();
 }
 
-const originalOpenSubject = openSubject;
-
-openSubject = function(subject){
- originalOpenSubject(subject);
- recordSubject(subject);
-};
-
-// ===============================
+// =================================
 // PRACTICE QUIZ
-// ===============================
+// =================================
 
-const questions = [
- {
-  q:"What is 5 × 6?",
-  a:["11","30","25","35"],
-  c:1
- },
- {
-  q:"Which planet is known as the Red Planet?",
-  a:["Earth","Venus","Mars","Jupiter"],
-  c:2
- },
- {
-  q:"What is the chemical formula for water?",
-  a:["CO2","O2","H2O","NaCl"],
-  c:2
- },
- {
-  q:"Which organ pumps blood around the body?",
-  a:["Lungs","Heart","Brain","Kidney"],
-  c:1
- },
- {
-  q:"Which language structures web pages?",
-  a:["HTML","Python","C++","SQL"],
-  c:0
- }
-];
+const questions={
 
-let questionIndex = 0;
-let score = 0;
-let answered = false;
+ English:[
+  {q:"What is 5 × 6?",a:["11","30","25","35"],c:1},
+  {q:"Which planet is known as the Red Planet?",a:["Earth","Venus","Mars","Jupiter"],c:2},
+  {q:"What is the chemical formula for water?",a:["CO2","O2","H2O","NaCl"],c:2},
+  {q:"Which organ pumps blood around the body?",a:["Lungs","Heart","Brain","Kidney"],c:1},
+  {q:"Which language structures web pages?",a:["HTML","Python","C++","SQL"],c:0}
+ ],
+
+ Amharic:[
+  {q:"5 × 6 ስንት ነው?",a:["11","30","25","35"],c:1},
+  {q:"ቀይ ፕላኔት ተብሎ የሚጠራው የትኛው ነው?",a:["ምድር","ቬነስ","ማርስ","ጁፒተር"],c:2},
+  {q:"የውሃ ኬሚካላዊ ቀመር ምንድን ነው?",a:["CO2","O2","H2O","NaCl"],c:2},
+  {q:"ደምን በሰውነት ውስጥ የሚያዘዋውረው የትኛው አካል ነው?",a:["ሳንባ","ልብ","አንጎል","ኩላሊት"],c:1},
+  {q:"ድረ-ገጾችን ለመዋቅር የሚጠቅመው የትኛው ነው?",a:["HTML","Python","C++","SQL"],c:0}
+ ],
+
+ "Afaan Oromo":[
+  {q:"5 × 6 meeqa?",a:["11","30","25","35"],c:1},
+  {q:"Pilaaneetii Diimaa jedhamee kan waamamu kami?",a:["Lafa","Venus","Mars","Jupiter"],c:2},
+  {q:"Foormulaan keemikaalaa bishaanii maali?",a:["CO2","O2","H2O","NaCl"],c:2},
+  {q:"Qaamni dhiiga qaama keessa naannessu kami?",a:["Somba","Onnee","Sammuu","Kalee"],c:1},
+  {q:"Afaan kamiin fuula marsariitii ijaaruuf fayyadama?",a:["HTML","Python","C++","SQL"],c:0}
+ ]
+
+};
 
 function startQuiz(){
 
- questionIndex = 0;
- score = 0;
- answered = false;
+ questionIndex=0;
+ score=0;
+ answered=false;
 
- document.getElementById("nextButton").hidden = true;
- document.getElementById("restartButton").hidden = true;
+ document.getElementById("nextButton").hidden=true;
+ document.getElementById("restartButton").hidden=true;
 
  showPage("quizPage");
  showQuestion();
@@ -691,27 +780,31 @@ function startQuiz(){
 
 function showQuestion(){
 
- const question = questions[questionIndex];
+ const list=questions[language]||questions.English;
+ const q=list[questionIndex];
 
- document.getElementById("questionNumber").textContent =
- "Question "+(questionIndex+1)+" of "+questions.length;
+ document.getElementById("questionNumber").textContent=
+ T("question")+" "+(questionIndex+1)+" "+T("of")+" "+list.length;
 
- document.getElementById("questionText").textContent =
- question.q;
+ document.getElementById("questionText").textContent=q.q;
 
- document.getElementById("quizNotice").textContent = "";
+ document.getElementById("quizNotice").textContent="";
+ document.getElementById("nextButton").hidden=true;
 
- const area = document.getElementById("answerArea");
- area.innerHTML = "";
+ const area=document.getElementById("answerArea");
+ area.innerHTML="";
 
- question.a.forEach((answer,index)=>{
+ q.a.forEach((answer,index)=>{
 
-  const button = document.createElement("button");
-  button.className = "quiz-answer";
-  button.textContent = answer;
+  const button=document.createElement("button");
+  button.className="quiz-answer";
+  button.style.display="block";
+  button.style.width="100%";
+  button.style.textAlign="left";
+  button.style.background="#292932";
+  button.textContent=answer;
 
-  button.onclick = ()=>checkAnswer(index);
-
+  button.onclick=()=>checkAnswer(index);
   area.appendChild(button);
  });
 }
@@ -719,106 +812,71 @@ function showQuestion(){
 function checkAnswer(index){
 
  if(answered)return;
+ answered=true;
 
- answered = true;
+ const list=questions[language]||questions.English;
+ const q=list[questionIndex];
 
- const question = questions[questionIndex];
-
- if(index === question.c){
+ if(index===q.c){
   score++;
-  document.getElementById("quizNotice").textContent =
-  "Correct! Excellent work!";
+  document.getElementById("quizNotice").textContent=T("correct");
  }else{
-  document.getElementById("quizNotice").textContent =
-  "The correct answer is "+question.a[question.c];
+  document.getElementById("quizNotice").textContent=
+  T("incorrect")+": "+q.a[q.c];
  }
 
  document.querySelectorAll(".quiz-answer").forEach(button=>{
-  button.disabled = true;
+  button.disabled=true;
  });
 
- const next = document.getElementById("nextButton");
- next.hidden = false;
+ const next=document.getElementById("nextButton");
+ next.hidden=false;
 
- if(questionIndex === questions.length-1){
-  next.textContent = "See My Result";
- }else{
-  next.textContent = "Next Question →";
- }
+ next.textContent=questionIndex===list.length-1?
+ T("seeResult"):T("next");
 }
 
 function nextQuestion(){
 
  if(!answered)return;
 
+ const list=questions[language]||questions.English;
  questionIndex++;
 
- if(questionIndex >= questions.length){
+ if(questionIndex>=list.length){
 
-  document.getElementById("questionText").textContent =
-  "Quiz completed!";
+  document.getElementById("questionText").textContent=T("finished");
+  document.getElementById("questionNumber").textContent=T("quizCenter");
+  document.getElementById("answerArea").innerHTML="";
 
-  document.getElementById("questionNumber").textContent =
-  "Your final result";
+  document.getElementById("quizNotice").textContent=
+  T("result")+" "+score+" "+T("outOf")+" "+list.length+".";
 
-  document.getElementById("answerArea").innerHTML = "";
+  document.getElementById("nextButton").hidden=true;
+  document.getElementById("restartButton").hidden=false;
 
-  document.getElementById("quizNotice").textContent =
-  "You scored "+score+" out of "+questions.length+".";
-
-  document.getElementById("nextButton").hidden = true;
-  document.getElementById("restartButton").hidden = false;
-
-  const oldBest = Number(localStorage.getItem("novaBestScore") || 0);
-
-  localStorage.setItem("novaBestScore",Math.max(score,oldBest));
+  const old=Number(localStorage.getItem("novaBestScore")||0);
+  localStorage.setItem("novaBestScore",Math.max(score,old));
 
   return;
  }
 
- answered = false;
+ answered=false;
  showQuestion();
 }
 
-// ===============================
-// RESTORE SAVED STUDENT SETTINGS
-// ===============================
+// =================================
+// STARTUP
+// =================================
 
-if(language && grade){
+// Always begin with language selection.
+// Students can choose a different language
+// whenever they return.
 
- document.getElementById("languageInfo").textContent =
- "Selected language: "+language;
+language="";
+grade="";
 
- // Rebuild grade buttons
- const grid = document.getElementById("gradeGrid");
-
- for(let i=7;i<=12;i++){
-
-  const card = document.createElement("div");
-  card.className = "card clickable";
-
-  card.innerHTML = `
-   <div class="grade-number">${i}</div>
-   <h3>Grade ${i}</h3>
-   <p>Explore your classroom.</p>
-   <button>Select Grade →</button>
-  `;
-
-  card.querySelector("button").onclick = ()=>chooseGrade(i);
-
-  grid.appendChild(card);
- }
-
- chooseGrade(grade);
-
-}else if(language){
-
- chooseLanguage(language);
-
-}else{
-
- showPage("languagePage");
-}
+showPage("languagePage");
 
 </script>
 </body>
