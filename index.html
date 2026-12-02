@@ -360,41 +360,119 @@ function showPage(pageId) {
 // LANGUAGE SELECTION
 // ===============================
 
+
 function chooseLanguage(selected) {
- language = selected;
+  language = selected;
+  localStorage.setItem("novaLanguage", language);
 
- localStorage.setItem("novaLanguage",language);
+  applyLanguage();
 
- document.getElementById("languageInfo").textContent =
- "Selected language: "+language+". Now choose your grade.";
+  document.getElementById("languageInfo").textContent =
+    language === "Amharic"
+      ? "የመረጡት ቋንቋ፡ አማርኛ። አሁን ክፍልዎን ይምረጡ።"
+      : language === "Afaan Oromo"
+      ? "Afaan filatte: Afaan Oromo. Amma kutaa kee filadhu."
+      : "Selected language: English. Now choose your grade.";
 
- // IMPORTANT: Generate all six grade buttons
- const grid = document.getElementById("gradeGrid");
- grid.innerHTML = "";
+  const grid = document.getElementById("gradeGrid");
+  grid.innerHTML = "";
 
- for(let i=7;i<=12;i++){
+  for (let i = 7; i <= 12; i++) {
+    const card = document.createElement("div");
+    card.className = "card clickable";
 
-  const card = document.createElement("div");
-  card.className = "card clickable";
+    const gradeName =
+      language === "Amharic" ? "ክፍል" :
+      language === "Afaan Oromo" ? "Kutaa" : "Grade";
 
-  card.innerHTML = `
-   <div class="grade-number">${i}</div>
-   <h3>Grade ${i}</h3>
-   <p>Explore your subjects and lessons.</p>
-   <button>Select Grade →</button>
-  `;
+    const selectText =
+      language === "Amharic" ? "ይምረጡ" :
+      language === "Afaan Oromo" ? "Filadhu" : "Select Grade";
 
-  card.querySelector("button").onclick = function(){
-   chooseGrade(i);
-  };
+    card.innerHTML = `
+      <div class="grade-number">${i}</div>
+      <h3>${gradeName} ${i}</h3>
+      <p>${language === "Amharic" ?
+        "ትምህርቶችን እና ትምህርት ቪዲዮዎችን ያግኙ" :
+        language === "Afaan Oromo" ?
+        "Barnoota fi viidiyoo barnootaa argadhu" :
+        "Explore your subjects and lessons."}</p>
+      <button>${selectText} →</button>
+    `;
 
-  grid.appendChild(card);
- }
+    card.querySelector("button").onclick = () => chooseGrade(i);
+    grid.appendChild(card);
+  }
 
- showPage("gradePage");
+  showPage("gradePage");
 }
 
-// ===============================
+function applyLanguage() {
+  const amharic = {
+    welcome: "እንኳን ወደ NOVA በደህና መጡ",
+    description: "የኢትዮጵያ የትምህርት መድረክ። የሚፈልጉትን ቋንቋ ይምረጡ።",
+    language: "ቋንቋዎን ይምረጡ",
+    grade: "ክፍልዎን ይምረጡ",
+    subjects: "ትምህርቶችዎ",
+    search: "ትምህርት ይፈልጉ...",
+    textbooks: "📕 መጻሕፍት እና PDF ማስታወሻዎች",
+    videos: "▶ የቪዲዮ ትምህርቶች",
+    live: "🔴 የቀጥታ ትምህርቶች",
+    notes: "📝 የጥናት ማስታወሻዎች",
+    quiz: "🧠 የልምምድ ፈተና"
+  };
+
+  const oromo = {
+    welcome: "Baga gara NOVA nagaan dhuftan",
+    description: "Waltajjii barnootaa Itoophiyaa. Afaan kee filadhu.",
+    language: "Afaan kee filadhu",
+    grade: "Kutaa kee filadhu",
+    subjects: "Barnoota kee",
+    search: "Barnoota barbaadi...",
+    textbooks: "📕 Kitaabota fi Yaadannoo PDF",
+    videos: "▶ Barnoota Viidiyoo",
+    live: "🔴 Barnoota Kallattiin",
+    notes: "📝 Yaadannoo Barnootaa",
+    quiz: "🧠 Qormaata Shaakalaa"
+  };
+
+  const english = {
+    welcome: "Welcome to NOVA",
+    description: "Your education, your future. Choose your preferred language.",
+    language: "Choose Your Language",
+    grade: "Choose Your Grade",
+    subjects: "Your Subjects",
+    search: "Search for a subject...",
+    textbooks: "📕 Textbooks and PDF Notes",
+    videos: "▶ Video Lessons",
+    live: "🔴 Live Classes",
+    notes: "📝 Study Notes",
+    quiz: "🧠 Practice Quiz"
+  };
+
+  const t = language === "Amharic" ? amharic :
+            language === "Afaan Oromo" ? oromo : english;
+
+  document.querySelector("#languagePage .hero h1").textContent = t.welcome;
+  document.querySelector("#languagePage .hero p").textContent = t.description;
+  document.querySelector("#languagePage h2").textContent = t.language;
+
+  document.querySelector("#gradePage .hero h1").textContent = t.grade;
+  document.querySelector("#gradePage h2").textContent = t.grade;
+
+  document.querySelector("#dashboard h2").innerHTML = t.subjects;
+  document.getElementById("subjectSearch").placeholder = t.search;
+
+  const resourceTitles = document.querySelectorAll(
+    "#subjectPage .resource h2"
+  );
+
+  [t.textbooks, t.videos, t.live, t.notes, t.quiz].forEach((text, i) => {
+    if (resourceTitles[i]) resourceTitles[i].textContent = text;
+  });
+}
+
+========================
 // GRADE SELECTION
 // ===============================
 
